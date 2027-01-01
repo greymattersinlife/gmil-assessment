@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SHIFT | Navigating Transitions · GreyMattersInLife</title>
+<style>*{box-sizing:border-box}body{background:#f8f5ef;color:#20363c;font:17px/1.55 Arial,sans-serif;padding:6vh 14px}main{max-width:550px;margin:auto;padding:clamp(22px,5vw,44px);border:1px solid #dbe4df;background:white;border-radius:24px}small{color:#146962;letter-spacing:1.6px;font-weight:bold}h1{color:#702842;font:normal 36px/1.1 Georgia,serif}label{display:block;font-weight:bold;margin-top:18px}input,button{padding:14px;font:inherit;border-radius:10px;margin-top:6px;width:100%;border:1px solid #a3bfb9}button{background:#09675d;color:white;font-weight:bold;cursor:pointer;margin-top:24px}button:disabled{opacity:.6}#status{color:#77344e}</style></head><body><main><small>GreyMattersInLife &nbsp; / &nbsp; SHIFT 1.1</small>
+<h1>Navigating Transitions</h1><p>Opening your free assessment…</p>
+<p role="status" id="status"></p><noscript>Enable JavaScript to use SHIFT.</noscript></main>
+<script>
+const base='https://rvgvlrlhfkgydajxcptw.supabase.co/functions/v1/',key='sb_publishable_tmhQ2cwIa7vNUN5wzftpIw_cMY-OdDr',notice=document.getElementById("status")
+async function getPage(role,token){
+ const res=await fetch(base+'shift-v11/'+role,{cache:'no-store',headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{})}})
+ if(!res.ok)throw Error()
+ const page=await res.json()
+ if(!page.html?.startsWith('<!doctype html>'))throw Error()
+ document.open();document.write(page.html);document.close()
+}
+getPage('participant').catch(()=>{notice.textContent='Unable to load SHIFT. Check your connection and refresh the page.'})
+</script></body></html>
