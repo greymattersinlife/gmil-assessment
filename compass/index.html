@@ -3,6 +3,7 @@
 <h1>Purpose &amp; Fulfilment</h1><p>Opening your free assessment…</p>
 <p role="status" id="status"></p><noscript>Enable JavaScript to use COMPASS.</noscript></main>
 <script>
+(()=>{
 const base='https://rvgvlrlhfkgydajxcptw.supabase.co/functions/v1/',key='sb_publishable_tmhQ2cwIa7vNUN5wzftpIw_cMY-OdDr',notice=document.getElementById("status")
 async function getPage(role,token){
  const res=await fetch(base+'compass-v122/'+role,{cache:'no-store',headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{})}})
@@ -12,4 +13,5 @@ async function getPage(role,token){
  document.open();document.write(page.html);document.close()
 }
 getPage('participant').catch(()=>{notice.textContent='Unable to load COMPASS. Check your connection and refresh the page.'})
+})();
 </script></body></html>
